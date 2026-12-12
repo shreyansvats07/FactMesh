@@ -1,0 +1,15 @@
+Create/activate your virtual environment in /Users/shreyansvats/ai/FactMesh and install editable:
+bash
+>python -m venv .venv
+>source .venv/bin/activate
+>pip install -e .
+
+Run all 3 input styles:
+bash
+>factmesh check examples/sample_article.md
+>factmesh check --text "Mars has two moons. They are named Phobos and Deimos."
+>cat examples/sample_article.md | factmesh check -
+
+Hands-on experiment: Run with a tiny chunk size to actually see how RecursiveCharacterTextSplitter and overlap behave:
+bash
+>factmesh check examples/sample_article.md --chunk-size 120 --chunk-overlap 40

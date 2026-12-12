@@ -1,0 +1,26 @@
+# --- Core LangChain (LCEL, Runnables, Splitting) ---
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-text-splitters>=0.3.0
+langchain-community>=0.3.0
+
+# --- Schemas & Config ---
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+
+# --- CLI & Terminal Output ---
+typer>=0.12.0
+rich>=13.0.0
+
+# --- LLM Provider (keep the one you plan to use) ---
+langchain-openai>=0.2.0
+langchain-google-genai>=2.0.0
+# langchain-anthropic>=0.2.0
+# langchain-ollama>=0.2.0
+
+# --- Web Search Tools (keep Tavily, DuckDuckGo, or both) ---
+langchain-tavily>=0.1.0
+# duckduckgo-search>=6.0.0
+
+# --- Testing ---
+pytest>=8.0.0

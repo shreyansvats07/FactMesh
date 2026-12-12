@@ -1,0 +1,29 @@
+Draft Article / Script
+   │
+   ▼
+[1. Ingestion & Chunking]  ──(if long text)──▶ Split into overlapping sections
+   │
+   ▼  (LCEL + with_structured_output, .batch() across chunks)
+[2. Claim Extractor & Deduplicator]
+   │  Extracts checkable claims, resolves pronouns ("it" -> "the iPhone"),
+   │  tags sentence IDs, and generates search queries.
+   ▼
+   ├── Claim 1 ──┐
+   ├── Claim 2 ──┼──▶ [3. Parallel Research] (.batch with max_concurrency)
+   └── Claim N ──┘        │
+                          ▼  (RunnableParallel per claim)
+                   ┌──────┴───────────────────────┐
+                   ▼                              ▼
+           Keep Claim Context             Web Search Tool(s)
+        (RunnablePassthrough)        (Tavily / DuckDuckGo + retry)
+                   │                              │
+                   └──────────────┬───────────────┘
+                                  ▼
+                   [4. Map-Reduce Evidence & Verdict]
+                     • Map: Summarize & score each snippet for relevance
+                     • Reduce: Compare claim vs. evidence -> ClaimVerification
+                                  │
+                                  ▼
+                   [5. Synthesis & Report Generator]
+                     • Rewrites inaccurate sentences with inline citations
+                     • Outputs Fact-Check Scorecard + Corrected Draft + Sources

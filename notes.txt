@@ -13,3 +13,18 @@ bash
 Hands-on experiment: Run with a tiny chunk size to actually see how RecursiveCharacterTextSplitter and overlap behave:
 bash
 >factmesh check examples/sample_article.md --chunk-size 120 --chunk-overlap 40
+
+
+
+Commands for git
+# Check current branch and changes
+git status
+
+# Add all files
+git add .
+
+# Commit
+git commit -m "Stage 2: Claim Extraction"
+
+# Push to GitHub
+git push -u origin main

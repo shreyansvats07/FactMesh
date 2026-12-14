@@ -1,4 +1,5 @@
 from pydantic import BaseModel, Field
+from typing import Literal
 
 class ExtractedClaim(BaseModel):
     claim_id: str = Field(
@@ -27,3 +28,24 @@ class ClaimBatch(BaseModel):
         default_factory=list,
         description="List of verifiable factual claims found in this text chunk.",
     )
+
+class EvidenceSummary(BaseModel):
+    """Output of the Map step: LLM judges a single web snippet against a claim."""
+    relevant_fact: str = Field(
+        description="The key factual statement from the snippet relevant to the claim (1-2 sentences)."
+    )
+    stance: Literal["supports", "refutes", "neutral"] = Field(
+        description="Whether this snippet supports, refutes, or is neutral/unrelated to the claim."
+    )
+
+class EvidenceItem(BaseModel):
+    """EvidenceSummary + deterministic URL/title attached in Python."""
+    url: str
+    title: str
+    relevant_fact: str
+    stance: Literal["supports", "refutes", "neutral"]
+
+class ResearchBundle(BaseModel):
+    """One claim paired with its condensed evidence."""
+    claim: ExtractedClaim
+    evidence: list[EvidenceItem] = Field(default_factory=list)

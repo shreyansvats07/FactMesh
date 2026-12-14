@@ -6,6 +6,7 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 from factmesh.chains.extractor import extracted_claims, ingest_runnable
+from factmesh.chains.researcher import research_claims
 from factmesh.config import get_llm
 
 app = typer.Typer(help="FactMesh: Automated Fact-Checking & Research Pipeline")
@@ -66,6 +67,22 @@ def check(
         table.add_row(c.claim_id, c.sentence_id, c.standalone_claim, c.search_query)
 
     console.print(table)
+
+    with console.status("[bold cyan]Researching claims on the web...[/bold cyan]"):
+        bundles = research_claims(claims, llm)
+
+    ev_table = Table(title="Research Evidence Summary")
+    ev_table.add_column("ID", style="cyan", no_wrap=True)
+    ev_table.add_column("Claim", style="white")
+    ev_table.add_column("Stances", style="yellow")
+    ev_table.add_column("Top Source", style="blue")
+
+    for b in bundles:
+        stances = ", ".join(e.stance for e in b.evidence) or "none"
+        top_url = b.evidence[0].url if b.evidence else "-"
+        ev_table.add_row(b.claim.claim_id, b.claim.standalone_claim, stances, top_url)
+
+    console.print(ev_table)
     # console.print(f"[bold green]Loaded:[/bold green] {result['source']}")
     # console.print(f"[bold green]Sentences tagged:[/bold green] {len(result['sentence_map'])}")
     # console.print(f"[bold green]Chunks created:[/bold green] {len(result['documents'])}\n")

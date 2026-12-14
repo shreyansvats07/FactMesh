@@ -24,7 +24,7 @@ git status
 git add .
 
 # Commit
-git commit -m "Stage 2: Claim Extraction"
+git commit -m "#Comment ex -> Stage 2: Web search & verify facts"
 
 # Push to GitHub
 git push -u origin main
